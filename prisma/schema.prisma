@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Product {
+  id          String @id @default(uuid())
+  name        String
+  tagline     String
+  description String
+  industries  Json
+  countries   Json
+  markets     Market[]
+  problems    Json
+  solutions   Json
+  features    Json
+  benefits    Json
+  statistics  Json
+  use_cases   Json
+  optional_keywords Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  pipelineRuns PipelineRun[]
+  pages        Page[]
+  graph        SeoGraph[]
+  clusters     Cluster[]
+}
+model Market {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  country   String
+  enabled   Boolean  @default(true)
+  launchedAt DateTime?
+  priority  Int      @default(0)
+  maxLocations Int   @default(50)
+  population Int?
+  businessDensity Float?
+  competitorCount Int?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([productId, country])
+  @@index([productId, enabled])
+}
+model PipelineRun {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  status     PipelineStatus
+  currentStep String?
+  error      String?
+  metadata   Json?
+  createdAt DateTime @default(now())
+  startedAt DateTime?
+  completedAt DateTime?
+  steps      PipelineRunStep[]
+}
+model PipelineRunStep {
+  id            String   @id @default(uuid())
+  pipelineRunId String
+  pipelineRun   PipelineRun @relation(fields: [pipelineRunId], references: [id], onDelete: Cascade)
+  stepName      String
+  status        StepStatus
+  input         Json?
+  output        Json?
+  reasoning     Json?
+  error         String?
+  duration      Int?
+  retryCount    Int      @default(0)
+  createdAt     DateTime @default(now())
+  startedAt     DateTime?
+  completedAt   DateTime?
+  @@unique([pipelineRunId, stepName])
+}
+model Page {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  slug       String
+  canonicalSlug String?
+  topic      String
+  pageType   PageType
+  country    String?
+  state      String?
+  city       String?
+  clusterId  String?
+  cluster    Cluster? @relation("ClusterPages", fields: [clusterId], references: [id])
+  dataBlocks Json     @default("{}")
+  keywords   Json     @default("[]")
+  signals    Json     @default("{}")
+  sections   Json     @default("[]")
+  metaTitle       String?
+  metaDescription String?
+  metaRobots      String?
+  inboundLinks  Json?
+  outboundLinks Json?
+  centrality    Float?
+  opportunityScore Float?
+  searchVolume     Int?
+  keywordDifficulty Float?
+  priorityScore    Float?
+  views       Int @default(0)
+  clicks      Int @default(0)
+  conversions Int @default(0)
+  metadata    Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cmsId      String?
+  publishedAt DateTime?
+  generationOrder Int?
+  sourceLinks PageLink[] @relation("source")
+  targetLinks PageLink[] @relation("target")
+  pillarCluster Cluster? @relation("PillarCluster")
+  @@unique([productId, slug])
+  @@index([productId, pageType])
+  @@index([productId, clusterId])
+}
+model Cluster {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  topic       String
+  keywords    Json
+  pillarId    String?  @unique
+  pillar      Page?    @relation("PillarCluster", fields: [pillarId], references: [id])
+  pages       Page[]   @relation("ClusterPages")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@unique([productId, topic])
+}
+model PageLink {
+  id         String   @id @default(uuid())
+  sourceId   String
+  targetId   String
+  source     Page     @relation("source", fields: [sourceId], references: [id], onDelete: Cascade)
+  target     Page     @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+  linkType   String
+  weight     Float    @default(1.0)
+  createdAt  DateTime @default(now())
+  @@unique([sourceId, targetId])
+  @@index([sourceId])
+  @@index([targetId])
+}
+model SeoGraph {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  node      String
+  nodeType  String
+  depth     Int?
+  edges     Json     @default("{}")
+  centrality Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([productId, node])
+}
+model Location {
+  id        String @id @default(uuid())
+  country   String
+  state     String @default("")
+  city      String @default("")
+  region    String?
+  latitude  Float?
+  longitude Float?
+  population Int?
+  businessDensity Float?
+  primaryIndustries Json?
+  competitorCount Int?
+  timezone  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([country, state, city])
+  @@index([country])
+}
+model User {
+  id        String @id @default(uuid())
+  email     String @unique
+  password  String
+  role      UserRole @default(admin)
+  createdAt DateTime @default(now())
+}
+model AuditLog {
+  id        String @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+enum PipelineStatus {
+  queued
+  running
+  completed
+  failed
+}
+enum StepStatus {
+  pending
+  running
+  completed
+  failed
+  skipped
+}
+enum PageType {
+  pillar
+  cluster
+  location
+  hub
+  industry
+}
+enum UserRole {
+  admin
+}

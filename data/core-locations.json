@@ -1,0 +1,46 @@
+{
+  "USA": [
+    { "city": "New York", "state": "New York", "latitude": 40.7128, "longitude": -74.0060, "population": 8336817, "timezone": "America/New_York" },
+    { "city": "Los Angeles", "state": "California", "latitude": 34.0522, "longitude": -118.2437, "population": 3979576, "timezone": "America/Los_Angeles" },
+    { "city": "Chicago", "state": "Illinois", "latitude": 41.8781, "longitude": -87.6298, "population": 2693976, "timezone": "America/Chicago" },
+    { "city": "Houston", "state": "Texas", "latitude": 29.7604, "longitude": -95.3698, "population": 2320268, "timezone": "America/Chicago" },
+    { "city": "Phoenix", "state": "Arizona", "latitude": 33.4484, "longitude": -112.0740, "population": 1680992, "timezone": "America/Phoenix" },
+    { "city": "Philadelphia", "state": "Pennsylvania", "latitude": 39.9526, "longitude": -75.1652, "population": 1584064, "timezone": "America/New_York" },
+    { "city": "San Antonio", "state": "Texas", "latitude": 29.4241, "longitude": -98.4936, "population": 1547253, "timezone": "America/Chicago" },
+    { "city": "San Diego", "state": "California", "latitude": 32.7157, "longitude": -117.1611, "population": 1423851, "timezone": "America/Los_Angeles" },
+    { "city": "Dallas", "state": "Texas", "latitude": 32.7767, "longitude": -96.7970, "population": 1343573, "timezone": "America/Chicago" },
+    { "city": "San Jose", "state": "California", "latitude": 37.3382, "longitude": -121.8863, "population": 1021795, "timezone": "America/Los_Angeles" }
+  ],
+  "United States": [
+    { "city": "New York", "state": "New York", "latitude": 40.7128, "longitude": -74.0060, "population": 8336817, "timezone": "America/New_York" },
+    { "city": "Los Angeles", "state": "California", "latitude": 34.0522, "longitude": -118.2437, "population": 3979576, "timezone": "America/Los_Angeles" },
+    { "city": "Chicago", "state": "Illinois", "latitude": 41.8781, "longitude": -87.6298, "population": 2693976, "timezone": "America/Chicago" }
+  ],
+  "UK": [
+    { "city": "London", "state": "England", "latitude": 51.5074, "longitude": -0.1278, "population": 8982000, "timezone": "Europe/London" },
+    { "city": "Birmingham", "state": "England", "latitude": 52.4862, "longitude": -1.8904, "population": 1141816, "timezone": "Europe/London" },
+    { "city": "Manchester", "state": "England", "latitude": 53.4808, "longitude": -2.2426, "population": 553230, "timezone": "Europe/London" },
+    { "city": "Leeds", "state": "England", "latitude": 53.8008, "longitude": -1.5491, "population": 503388, "timezone": "Europe/London" },
+    { "city": "Glasgow", "state": "Scotland", "latitude": 55.8642, "longitude": -4.2518, "population": 635130, "timezone": "Europe/London" }
+  ],
+  "Canada": [
+    { "city": "Toronto", "state": "Ontario", "latitude": 43.6532, "longitude": -79.3832, "population": 2731571, "timezone": "America/Toronto" },
+    { "city": "Montreal", "state": "Quebec", "latitude": 45.5017, "longitude": -73.5673, "population": 1762949, "timezone": "America/Montreal" },
+    { "city": "Vancouver", "state": "British Columbia", "latitude": 49.2827, "longitude": -123.1207, "population": 631486, "timezone": "America/Vancouver" },
+    { "city": "Calgary", "state": "Alberta", "latitude": 51.0447, "longitude": -114.0719, "population": 1239220, "timezone": "America/Edmonton" },
+    { "city": "Ottawa", "state": "Ontario", "latitude": 45.4215, "longitude": -75.6972, "population": 934243, "timezone": "America/Toronto" }
+  ],
+  "Australia": [
+    { "city": "Sydney", "state": "New South Wales", "latitude": -33.8688, "longitude": 151.2093, "population": 5312000, "timezone": "Australia/Sydney" },
+    { "city": "Melbourne", "state": "Victoria", "latitude": -37.8136, "longitude": 144.9631, "population": 5078000, "timezone": "Australia/Melbourne" },
+    { "city": "Brisbane", "state": "Queensland", "latitude": -27.4698, "longitude": 153.0251, "population": 2514000, "timezone": "Australia/Brisbane" },
+    { "city": "Perth", "state": "Western Australia", "latitude": -31.9505, "longitude": 115.8605, "population": 2085000, "timezone": "Australia/Perth" },
+    { "city": "Adelaide", "state": "South Australia", "latitude": -34.9285, "longitude": 138.6007, "population": 1376000, "timezone": "Australia/Adelaide" }
+  ],
+  "Germany": [
+    { "city": "Berlin", "state": "Berlin", "latitude": 52.5200, "longitude": 13.4050, "population": 3748148, "timezone": "Europe/Berlin" },
+    { "city": "Hamburg", "state": "Hamburg", "latitude": 53.5511, "longitude": 9.9937, "population": 1899160, "timezone": "Europe/Berlin" },
+    { "city": "Munich", "state": "Bavaria", "latitude": 48.1351, "longitude": 11.5820, "population": 1484226, "timezone": "Europe/Berlin" },
+    { "city": "Frankfurt", "state": "Hesse", "latitude": 50.1109, "longitude": 8.6821, "population": 753056, "timezone": "Europe/Berlin" }
+  ]
+}
